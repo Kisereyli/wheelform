@@ -1,2 +1,4 @@
 dist/
 installer/payload.gz
+__pycache__/
+*.pyc
