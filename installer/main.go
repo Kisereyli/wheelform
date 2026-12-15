@@ -77,14 +77,53 @@ func rollbackPartialInstall(d string) {
 	_ = run(hidden(systemPath("reg.exe"), "delete", regKey, "/f"))
 }
 
+// readIfExists returns a file's current bytes and true, or nil and false if
+// it doesn't exist yet (a fresh install rather than an upgrade) - used to
+// snapshot whatever was previously installed before overwriting it.
+func readIfExists(path string) ([]byte, bool) {
+	b, e := os.ReadFile(path)
+	if e != nil {
+		return nil, false
+	}
+	return b, true
+}
+
+// restoreOrRemove puts a file back to its previous content (an upgrade that
+// failed partway through should leave the old, working version in place),
+// or removes it entirely if there was no previous version (a fresh install
+// that failed partway through should leave nothing behind, not a stray new
+// binary with no registration or shortcut pointing at it). Best-effort,
+// like rollbackPartialInstall.
+func restoreOrRemove(path string, prev []byte, had bool) {
+	if had {
+		_ = put(path, prev)
+	} else {
+		_ = os.Remove(path)
+	}
+}
+
 func install(d string) error {
 	if e := singleInstanceGuard(); e != nil {
 		return e
 	}
 	if dialog("Install WheelForm Studio "+version+" for this Windows user?\n\nLocation:\n"+d+"\n\nNo administrator access is required. Edge or Chrome is needed for the app window.",0x24)!=6{return nil};desktop:=dialog("Create a desktop shortcut as well as a Start menu shortcut?",0x24)==6
- z,e:=gzip.NewReader(bytes.NewReader(payload));if e!=nil{return e};b,e:=io.ReadAll(z);z.Close();if e!=nil{return e};me,e:=os.Executable();if e!=nil{return e};self,e:=os.ReadFile(me);if e!=nil{return e};if e=os.MkdirAll(d,0755);e!=nil{return e};for i:=0;i<30;i++{e=put(exe(d),b);if e==nil{break};time.Sleep(250*time.Millisecond)};if e!=nil{return fmt.Errorf("Close WheelForm Studio and retry installation: %w",e)};if e=put(uninstaller(d),self);e!=nil{return e}
- if e=register(d);e!=nil{rollbackPartialInstall(d);return e}
- if e=shortcuts(d,desktop,false);e!=nil{rollbackPartialInstall(d);return e}
+ z,e:=gzip.NewReader(bytes.NewReader(payload));if e!=nil{return e};b,e:=io.ReadAll(z);z.Close();if e!=nil{return e};me,e:=os.Executable();if e!=nil{return e};self,e:=os.ReadFile(me);if e!=nil{return e};if e=os.MkdirAll(d,0755);e!=nil{return e}
+
+ // Snapshot whatever is currently installed (nothing, on a fresh install)
+ // BEFORE overwriting it, so a failure anywhere below can genuinely
+ // restore the previous working installation rather than just avoiding a
+ // half-registered one.
+ prevExe,hadPrevExe:=readIfExists(exe(d))
+ prevUninstaller,hadPrevUninstaller:=readIfExists(uninstaller(d))
+ restorePrevious:=func(){
+  restoreOrRemove(exe(d),prevExe,hadPrevExe)
+  restoreOrRemove(uninstaller(d),prevUninstaller,hadPrevUninstaller)
+ }
+
+ for i:=0;i<30;i++{e=put(exe(d),b);if e==nil{break};time.Sleep(250*time.Millisecond)};if e!=nil{return fmt.Errorf("Close WheelForm Studio and retry installation: %w",e)}
+ if e=put(uninstaller(d),self);e!=nil{restorePrevious();return e}
+ if e=register(d);e!=nil{rollbackPartialInstall(d);restorePrevious();return e}
+ if e=shortcuts(d,desktop,false);e!=nil{rollbackPartialInstall(d);restorePrevious();return e}
  if dialog("WheelForm Studio "+version+" is installed.\n\nYou can open it from the Start menu and uninstall it in Settings > Apps > Installed apps.\n\nLaunch WheelForm Studio now?",0x24)==6 {if e=exec.Command(exe(d)).Start();e!=nil{return e}};return nil }
 func uninstall(d string) error {if dialog("Uninstall WheelForm Studio?\n\nSaved projects, exports and the browser profile will be preserved.",0x24)!=6{return nil};me,e:=os.Executable();if e!=nil{return e};b,e:=os.ReadFile(me);if e!=nil{return e};tmp,e:=os.MkdirTemp("","WheelForm-Uninstall-");if e!=nil{return e};p:=filepath.Join(tmp,"remove.exe");if e=os.WriteFile(p,b,0755);e!=nil{return e};return exec.Command(p,"--remove-installed").Start() }
 func remove(d string) error { // original uninstaller may still be closing
