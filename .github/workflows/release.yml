@@ -3,6 +3,11 @@ on:
   push:
     tags: ['v[0-9]*']
   workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to build, e.g. 0.1.4 (required - there is no default)'
+        required: true
+        type: string
 permissions:
   contents: read
 jobs:
@@ -13,23 +18,47 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: '1.23.x'
-          cache: false
-      - name: Build installer and web installer
+          cache: true
+
+      - name: Resolve VERSION
         env:
           REF_NAME: ${{ github.ref_name }}
+          DISPATCH_VERSION: ${{ github.event.inputs.version }}
         run: |
-          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then export VERSION="${REF_NAME#v}"; fi
-          bash build.sh
-          sha256sum "dist/WheelForm Studio Setup $VERSION.exe" > dist/SHA256SUMS.txt
+          # Previously, a manual (workflow_dispatch) run never set VERSION at
+          # all, and build.sh silently fell back to a hardcoded "0.1.3" -
+          # meaning every manual build was stamped 0.1.3 regardless of what
+          # was actually being built. VERSION is now required on both paths:
+          # derived from the pushed tag, or taken from the validated manual
+          # input below. There is no fallback default anywhere in this chain.
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            VERSION="${REF_NAME#v}"
+          else
+            VERSION="$DISPATCH_VERSION"
+          fi
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::VERSION '$VERSION' is not a plain MAJOR.MINOR.PATCH value" >&2
+            exit 1
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Run tests
+        run: go test ./...
+
+      - name: Build installer and web installer
+        run: bash build.sh
+
       - uses: actions/upload-artifact@v4
         with:
-          name: wheelform-windows
+          name: wheelform-windows-${{ env.VERSION }}
           path: dist/
       # Publishing the built installer + manifest into Kisereyli/app-updates is
       # NOT automated here on purpose. That shared repo's own rule is: never
       # publish a manifest before its matching installer has been verified on
-      # real Windows hardware. CI can build the artifact; a human (or Claude,
-      # after Caleb confirms it installs and updates correctly) should do the
-      # actual publish step. See WheelForm Studio/README.md in app-updates for
-      # the exact latest.json shape, and tools/publish_release.sh in this repo
-      # once Caleb wants that step scripted too.
+      # real Windows hardware. This job only builds and uploads an artifact for
+      # testing; publishing is a separate, explicitly-approved step a human (or
+      # Claude, once Caleb confirms the exact build installs and updates
+      # correctly on real Windows hardware) runs locally with
+      # tools/publish_release.sh. An earlier workflow in Kisereyli/app-updates
+      # (wheelform-update.yml) used to auto-publish on any push to that path
+      # with no such check - it has been removed for exactly that reason.
