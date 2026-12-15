@@ -1,6 +1,6 @@
 //go:build windows
 package main
-import("bytes"; "crypto/rand"; "encoding/hex"; "encoding/json"; _ "embed"; "fmt"; "io"; "net"; "net/http"; "os"; "os/exec"; "path/filepath"; "strconv"; "strings"; "sync/atomic"; "syscall"; "time"; "unsafe"; "wheelform/internal/updater")
+import("bytes"; "crypto/rand"; "encoding/hex"; "encoding/json"; _ "embed"; "fmt"; "io"; "net"; "net/http"; "os"; "os/exec"; "path/filepath"; "strconv"; "strings"; "sync"; "sync/atomic"; "syscall"; "time"; "unsafe"; "wheelform/internal/updater"; "wheelform/internal/winlock")
 //go:embed index.html
 var page []byte
 // Shared update feed: a per-app folder in Kisereyli's single public app-updates
@@ -9,7 +9,7 @@ var page []byte
 // for testing against a fork, but already points at the real feed by default.
 var manifestURL="https://raw.githubusercontent.com/Kisereyli/app-updates/main/WheelForm%20Studio/latest.json"
 var assetPrefix="https://raw.githubusercontent.com/Kisereyli/app-updates/main/WheelForm%20Studio/"
-var version="0.1.4"
+var version="0.1.5"
 // commit is set at build time via -ldflags '-X main.commit=<sha>'; it is not
 // shown in the UI (no interface changes), only recorded alongside version in
 // a small build-info file so a bug report can say exactly what was built.
@@ -295,26 +295,123 @@ func assignToJob(job uintptr, pid int) error {
 // bootstrap/main.go both delegate the actual manifest fetch, version
 // comparison, and verified download to internal/updater, so there is only
 // one implementation of that logic to get right (previously duplicated).
-func checkUpdate(manual bool){
-	if !updateGuard.TryEnter(){return} // another check (launch/periodic/manual) is already running
-	defer updateGuard.Exit()
-	res,e:=updater.Check(client,manifestURL,assetPrefix,version,updater.MaxInstallerBytes)
-	if e!=nil{if manual{dlg("Update check failed: "+e.Error(),0x30)};return}
-	if !res.Available{if manual{dlg("No newer stable release is available.",0x40)};return}
-	m:=res.Manifest
-	prompt:="WheelForm "+m.Version+" is available. Save your project before continuing.\n\nDownload and install it?"
-	if notes:=strings.TrimSpace(m.Notes);notes!=""{prompt="WheelForm "+m.Version+" is available:\n\n"+notes+"\n\nSave your project before continuing. Download and install it?"}
-	if dlg(prompt,0x24)!=6{return} // MB_YESNO|MB_ICONQUESTION; IDYES==6 -- a "No" here leaves the running app and the on-disk install completely untouched: nothing below this line has executed yet.
-	sha,e:=updater.ValidateManifest(m,assetPrefix,updater.MaxInstallerBytes)
-	if e!=nil{dlg("Release is missing a verifiable Windows installer: "+e.Error(),0x30);return}
-	b,e:=updater.Download(client,m.URL,sha,m.Size,updater.MaxInstallerBytes)
-	if e!=nil{dlg("Update download failed verification. Nothing was installed.\n\n"+e.Error(),0x10);return}
-	d,e:=os.MkdirTemp("","WheelForm-update-")
-	if e!=nil{dlg(e.Error(),0x10);return}
-	p:=filepath.Join(d,"WheelForm-Setup.exe")
-	if e=os.WriteFile(p,b,0755);e!=nil{dlg(e.Error(),0x10);return}
-	if e=exec.Command(p).Start();e!=nil{dlg(e.Error(),0x10);return}
-	windowAction("closeWindow")
+// Updates are downloaded into memory and only launched after the editor
+// closes. Automatic mode is enabled by default; disabling it cancels any
+// staged update and manual checks then require confirmation.
+var updateMu sync.Mutex
+var autoUpdates = true
+var updateGeneration uint64
+var pending *stagedUpdate
+var updateMessage = "Check for updates"
+type stagedUpdate struct { manifest updater.Manifest; data []byte }
+
+func loadUpdatePreference() {
+    if b,e:=os.ReadFile(filepath.Join(root(),"auto-updates.json")); e==nil {
+        var enabled bool
+        if json.Unmarshal(b,&enabled)==nil { autoUpdates=enabled }
+    }
+}
+func setAutoUpdates(enabled bool) {
+    updateMu.Lock()
+    defer updateMu.Unlock()
+    autoUpdates=enabled
+    updateGeneration++
+    pending=nil
+    updateMessage="Automatic updates enabled"
+    if !enabled { updateMessage="Automatic updates disabled" }
+    b,_:=json.Marshal(enabled)
+    if e:=os.WriteFile(filepath.Join(root(),"auto-updates.json"),b,0600);e!=nil {
+        updateMessage="Preference changed for this session only: "+e.Error()
+    }
+}
+func updateStatus(w http.ResponseWriter) {
+    updateMu.Lock()
+    defer updateMu.Unlock()
+    w.Header().Set("Content-Type","application/json")
+    _=json.NewEncoder(w).Encode(map[string]any{"enabled":autoUpdates,"ready":pending!=nil,"message":updateMessage})
+}
+func updateStatusMessage(message string) {
+    updateMu.Lock()
+    updateMessage=message
+    updateMu.Unlock()
+}
+func checkUpdate(manual bool) {
+    if !updateGuard.TryEnter(){return}
+    defer updateGuard.Exit()
+    updateMu.Lock()
+    enabled,generation:=autoUpdates,updateGeneration
+    if !enabled&&!manual {updateMu.Unlock();return}
+    updateMessage="Checking for approved updates..."
+    updateMu.Unlock()
+    res,e:=updater.Check(client,manifestURL,assetPrefix,version,updater.MaxInstallerBytes)
+    if e!=nil {
+        updateStatusMessage("Update check failed: "+e.Error())
+        if manual{dlg("Update check failed: "+e.Error(),0x30)}
+        return
+    }
+    if !res.Available {
+        updateMu.Lock()
+        pending=nil
+        updateMessage="You're on the latest approved version."
+        updateMu.Unlock()
+        if manual{dlg("No newer stable release is available.",0x40)}
+        return
+    }
+    m:=res.Manifest
+    updateMu.Lock()
+    if pending!=nil&&pending.manifest.Version==m.Version&&pending.manifest.SHA256==m.SHA256 {
+        updateMessage="Version "+m.Version+" is ready. Installs when WheelForm closes."
+        updateMu.Unlock()
+        return
+    }
+    pending=nil
+    updateMu.Unlock()
+    if !enabled {
+        prompt:="WheelForm "+m.Version+" is available. Download and install when you close the app?"
+        if notes:=strings.TrimSpace(m.Notes);notes!="" {prompt+="\n\n"+notes}
+        if dlg(prompt,0x24)!=6 {updateStatusMessage("Update declined.");return}
+    }
+    sha,e:=updater.ValidateManifest(m,assetPrefix,updater.MaxInstallerBytes)
+    if e!=nil {updateStatusMessage("Update rejected: "+e.Error());return}
+    updateStatusMessage("Downloading verified update "+m.Version+"...")
+    b,e:=updater.Download(client,m.URL,sha,m.Size,updater.MaxInstallerBytes)
+    if e!=nil {updateStatusMessage("Update download failed verification: "+e.Error());if manual{dlg("Update download failed verification. Nothing was installed.\n"+e.Error(),0x10)};return}
+    updateMu.Lock()
+    defer updateMu.Unlock()
+    // A preference change during a download invalidates that request.
+    if generation!=updateGeneration {return}
+    pending=&stagedUpdate{manifest:m,data:b}
+    updateMessage="Version "+m.Version+" is ready. Installs when WheelForm closes."
+}
+func applyStagedUpdate() {
+    updateMu.Lock()
+    p:=pending
+    pending=nil
+    updateMu.Unlock()
+    if p==nil{return}
+    // Stage only an already verified installer, after the editor has closed.
+    // The installer waits for the runtime lock we hold until process exit.
+    dir:=filepath.Join(root(),"Updates")
+    if e:=os.MkdirAll(dir,0700);e!=nil{return}
+    f,e:=os.CreateTemp(dir,"pending-*.exe")
+    if e!=nil{return}
+    path:=f.Name()
+    _,e=f.Write(p.data)
+    closeErr:=f.Close()
+    if e!=nil||closeErr!=nil{_ = os.Remove(path);return}
+    if e=exec.Command(path,"--auto-update").Start();e!=nil {
+        _=os.Remove(path)
+        _=os.WriteFile(filepath.Join(root(),"update-result.txt"),[]byte(e.Error()),0600)
+    }
+}
+// Only clean our own old staged installers, never project files.
+func cleanupOldUpdates() {
+    dir:=filepath.Join(root(),"Updates")
+    entries,_:=os.ReadDir(dir)
+    for _,entry:=range entries {
+        if entry.IsDir()||!strings.HasPrefix(entry.Name(),"pending-")||!strings.HasSuffix(entry.Name(),".exe"){continue}
+        if info,e:=entry.Info();e==nil&&time.Since(info.ModTime())>48*time.Hour{_=os.Remove(filepath.Join(dir,entry.Name()))}
+    }
 }
 
 func main(){
@@ -331,7 +428,7 @@ func main(){
 	// same guarantee on a scaled multi-monitor setup.
 	const perMonitorAwareV2 = ^uintptr(3) // DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2 = (DPI_AWARENESS_CONTEXT)-4
 	setDpiAwareness.Call(perMonitorAwareV2)
-	b:=browser();if b==""{die(fmt.Errorf("Microsoft Edge or Google Chrome is required."))};if w:=findWindow();w!=0{show.Call(w,9);return};if e:=os.MkdirAll(root(),0755);e!=nil{die(e)};writeBuildInfo();listener,e:=net.Listen("tcp","127.0.0.1:0");if e!=nil{die(e)};token:=make([]byte,24);if _,e=rand.Read(token);e!=nil{die(e)};base:="/wf/"+hex.EncodeToString(token)+"/";host:=listener.Addr().String();mux:=http.NewServeMux();mux.HandleFunc(base,func(w http.ResponseWriter,r *http.Request){if r.Host!=host{http.Error(w,"Forbidden",403);return};w.Header().Set("Cache-Control","no-store");if r.URL.Path==base&&r.Method=="GET"{w.Header().Set("Content-Type","text/html; charset=utf-8");io.Copy(w,bytes.NewReader(bytes.ReplaceAll(page,[]byte("VERSION 0.1.3"),[]byte("VERSION "+version))));return};if r.Method=="POST"&&r.Header.Get("Origin")=="http://"+host&&strings.HasPrefix(r.URL.Path,base+"native/"){a:=strings.TrimPrefix(r.URL.Path,base+"native/");if a=="updates"{go checkUpdate(true)}else{windowAction(a)};w.WriteHeader(204);return};http.NotFound(w,r)});srv:=&http.Server{Handler:mux,ReadHeaderTimeout:5*time.Second};go srv.Serve(listener)
+	b:=browser();if b==""{die(fmt.Errorf("Microsoft Edge or Google Chrome is required."))};if w:=findWindow();w!=0{show.Call(w,9);return};if e:=os.MkdirAll(root(),0755);e!=nil{die(e)};lock,e:=winlock.Acquire(25*time.Second);if e!=nil{die(e)};defer syscall.CloseHandle(lock);loadUpdatePreference();cleanupOldUpdates();writeBuildInfo();listener,e:=net.Listen("tcp","127.0.0.1:0");if e!=nil{die(e)};token:=make([]byte,24);if _,e=rand.Read(token);e!=nil{die(e)};base:="/wf/"+hex.EncodeToString(token)+"/";host:=listener.Addr().String();mux:=http.NewServeMux();mux.HandleFunc(base,func(w http.ResponseWriter,r *http.Request){if r.Host!=host{http.Error(w,"Forbidden",403);return};w.Header().Set("Cache-Control","no-store");if r.URL.Path==base&&r.Method=="GET"{w.Header().Set("Content-Type","text/html; charset=utf-8");io.Copy(w,bytes.NewReader(bytes.ReplaceAll(page,[]byte("VERSION 0.1.5"),[]byte("VERSION "+version))));return};if r.Method=="GET"&&r.URL.Path==base+"update-status"{updateStatus(w);return};if r.Method=="POST"&&r.Header.Get("Origin")=="http://"+host&&strings.HasPrefix(r.URL.Path,base+"native/"){a:=strings.TrimPrefix(r.URL.Path,base+"native/");switch a{case "updates":go checkUpdate(true);case "autoUpdatesOn":setAutoUpdates(true);go checkUpdate(false);case "autoUpdatesOff":setAutoUpdates(false);default:windowAction(a)};w.WriteHeader(204);return};http.NotFound(w,r)});srv:=&http.Server{Handler:mux,ReadHeaderTimeout:5*time.Second};go srv.Serve(listener)
 
 	ws:=startupWindowState()
 	cmd:=exec.Command(b,"--app=http://"+host+base,"--user-data-dir="+filepath.Join(root(),"BrowserProfile"),"--no-first-run","--disable-features=msEdgeSidebarV2",
@@ -380,4 +477,5 @@ func main(){
 	}else if cmd.Process!=nil{
 		_ = cmd.Process.Kill()
 	}
+	applyStagedUpdate()
 }

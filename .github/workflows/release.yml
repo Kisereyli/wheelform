@@ -2,6 +2,18 @@ name: Build WheelForm Windows release
 on:
   push:
     tags: ['v[0-9]*']
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'installer/**'
+      - 'bootstrap/**'
+      - 'internal/**'
+      - 'assets/**'
+      - 'winres/**'
+      - 'build.sh'
+      - 'go.mod'
+      - 'go.sum'
+      - '.github/workflows/release.yml'
   workflow_dispatch:
     inputs:
       version:
@@ -33,8 +45,10 @@ jobs:
           # input below. There is no fallback default anywhere in this chain.
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
             VERSION="${REF_NAME#v}"
-          else
+          elif [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
             VERSION="$DISPATCH_VERSION"
+          else
+            VERSION=$(sed -n 's/^var version[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' app/main.go)
           fi
           if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
             echo "::error::VERSION '$VERSION' is not a plain MAJOR.MINOR.PATCH value" >&2
@@ -50,7 +64,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: wheelform-windows-${{ env.VERSION }}
+          name: wheelform-windows-${{ env.VERSION }}-${{ github.sha }}
           path: dist/
       # Publishing the built installer + manifest into Kisereyli/app-updates is
       # NOT automated here on purpose. That shared repo's own rule is: never

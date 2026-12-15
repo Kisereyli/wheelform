@@ -18,11 +18,13 @@ import (
  "time"
  "unicode/utf16"
  "unsafe"
+ "wheelform/internal/updater"
+ "wheelform/internal/winlock"
 )
 //go:embed payload.gz
 var payload []byte
 const appName = "WheelForm Studio"
-var version = "0.1.3"
+var version = "0.1.5"
 const regKey = `HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\Kise.WheelFormStudio`
 var mb = syscall.NewLazyDLL("user32.dll").NewProc("MessageBoxW")
 func dialog(text string, flags uintptr) int { t,_:=syscall.UTF16PtrFromString(text); c,_:=syscall.UTF16PtrFromString(appName+" Setup"); n,_,_:=mb.Call(0,uintptr(unsafe.Pointer(t)),uintptr(unsafe.Pointer(c)),flags|0x10000);return int(n) }
@@ -129,4 +131,52 @@ func uninstall(d string) error {if dialog("Uninstall WheelForm Studio?\n\nSaved 
 func remove(d string) error { // original uninstaller may still be closing
  for _,p:=range []string{exe(d),uninstaller(d)} {var e error;for i:=0;i<30;i++{e=os.Remove(p);if e==nil||os.IsNotExist(e){e=nil;break};time.Sleep(150*time.Millisecond)};if e!=nil{return fmt.Errorf("close WheelForm Studio and try uninstalling again: %w",e)}}
  if e:=shortcuts(d,false,true);e!=nil{return e};if e:=run(hidden(systemPath("reg.exe"),"delete",regKey,"/f"));e!=nil{return e};_ = os.Remove(d);dialog("WheelForm Studio has been uninstalled. Your saved projects, exports and browser profile were kept.",0x40);return nil }
-func main(){d,e:=dir();if e!=nil{fail(e)};arg:="";if len(os.Args)>1{arg=os.Args[1]};switch arg{case "--uninstall": e=uninstall(d);case "--remove-installed":e=remove(d);case "":e=install(d);default:e=fmt.Errorf("unrecognized setup option")};if e!=nil{fail(e)}}
+// Silent updates only operate on an existing registered installation. No
+// shortcut choices, launch prompts, or automatic restart. The editor and
+// updater use the same runtime lock so we cannot replace a running app.
+func installedVersion() (string,error) {
+ b,e:=hidden(systemPath("reg.exe"),"query",regKey,"/v","DisplayVersion").CombinedOutput()
+ if e!=nil{return "",fmt.Errorf("installed version unavailable: %w",e)}
+ for _,line:=range strings.Split(string(b),"\n"){
+  fields:=strings.Fields(line)
+  if len(fields)==3&&fields[0]=="DisplayVersion"&&fields[1]=="REG_SZ"{return fields[2],nil}
+ }
+ return "",fmt.Errorf("installed version unavailable")
+}
+func autoUpgrade(d string) error {
+ if e:=singleInstanceGuard();e!=nil{return e}
+ lock,e:=winlock.Acquire(45*time.Second)
+ if e!=nil{return e}
+ defer syscall.CloseHandle(lock)
+ current,e:=installedVersion()
+ if e!=nil{return e}
+ if !updater.Newer(version,current){return fmt.Errorf("refusing automatic update from %s to %s",current,version)}
+ // Read both old files successfully before modifying either.
+ oldApp,e:=os.ReadFile(exe(d));if e!=nil{return e}
+ oldUninstall,e:=os.ReadFile(uninstaller(d));if e!=nil{return e}
+ z,e:=gzip.NewReader(bytes.NewReader(payload));if e!=nil{return e}
+ b,e:=io.ReadAll(z);z.Close();if e!=nil{return e}
+ me,e:=os.Executable();if e!=nil{return e}
+ self,e:=os.ReadFile(me);if e!=nil{return e}
+ // Replace the uninstaller first, then the executable; both paths stay
+ // identical to the existing shortcuts and registration. Roll back on
+ // failure, including DisplayVersion. No project data is touched.
+ if e=put(uninstaller(d),self);e!=nil{return e}
+ if e=put(exe(d),b);e!=nil{
+   if r:=put(uninstaller(d),oldUninstall);r!=nil{return fmt.Errorf("update failed: %v; uninstaller restore failed: %w",e,r)}
+   return e
+ }
+ if e=reg("DisplayVersion","REG_SZ",version);e!=nil{
+   a:=put(exe(d),oldApp);u:=put(uninstaller(d),oldUninstall);v:=reg("DisplayVersion","REG_SZ",current)
+   if a!=nil||u!=nil||v!=nil{return fmt.Errorf("registration failed: %v; rollback errors: app=%v uninstaller=%v version=%v",e,a,u,v)}
+   return e
+ }
+ return nil
+}
+func logAutoResult(e error){
+ p:=filepath.Join(os.Getenv("LOCALAPPDATA"),appName,"update-result.txt")
+ s:="Installed "+version+" automatically."
+ if e!=nil{s="Automatic update failed: "+e.Error()}
+ _=os.WriteFile(p,[]byte(s+"\n"),0600)
+}
+func main(){d,e:=dir();if e!=nil{fail(e)};arg:="";if len(os.Args)>1{arg=os.Args[1]};switch arg{case "--uninstall": e=uninstall(d);case "--remove-installed":e=remove(d);case "--auto-update":e=autoUpgrade(d);logAutoResult(e);if e!=nil{os.Exit(1)};return;case "":e=install(d);default:e=fmt.Errorf("unrecognized setup option")};if e!=nil{fail(e)}}

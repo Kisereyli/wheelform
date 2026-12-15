@@ -60,13 +60,7 @@ func NewClient() *http.Client {
 	return &http.Client{
 		Timeout: 45 * time.Second,
 		CheckRedirect: func(req *http.Request, via []*http.Request) error {
-			if req.URL.Scheme != "https" {
-				return fmt.Errorf("refusing non-https redirect to %s", req.URL)
-			}
-			if len(via) > 8 {
-				return fmt.Errorf("too many redirects")
-			}
-			return nil
+            return fmt.Errorf("refusing update redirect to %s",req.URL)
 		},
 	}
 }
@@ -144,9 +138,11 @@ func ValidateManifest(m Manifest, assetPrefix string, maxSize int64) (sha string
 	if m.Version == "" {
 		return "", ValidationError("manifest is missing a version")
 	}
-	if !strings.HasPrefix(m.URL, assetPrefix) {
-		return "", ValidationError("installer URL is not under the expected update feed path")
-	}
+	v,ok:=Semver(m.Version)
+ if !ok||m.Version!=fmt.Sprintf("%d.%d.%d",v[0],v[1],v[2]) {return "",ValidationError("manifest version must be a canonical stable version")}
+ if m.URL!=assetPrefix+"WheelForm%20Studio%20Setup%20"+m.Version+".exe" {
+  return "",ValidationError("installer URL does not match the official versioned filename")
+ }
 	sha = strings.ToLower(strings.TrimSpace(m.SHA256))
 	if len(sha) != 64 {
 		return "", ValidationError("installer digest is not a valid SHA-256 hex string")
@@ -156,7 +152,7 @@ func ValidateManifest(m Manifest, assetPrefix string, maxSize int64) (sha string
 			return "", ValidationError("installer digest contains non-hex characters")
 		}
 	}
-	if m.Size != 0 && (m.Size <= 0 || m.Size > maxSize) {
+	if m.Size <= 0 || m.Size > maxSize {
 		return "", ValidationError("installer size is missing or exceeds the maximum allowed")
 	}
 	return sha, nil

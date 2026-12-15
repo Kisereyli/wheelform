@@ -140,15 +140,17 @@ func TestValidateManifest(t *testing.T) {
 		m       Manifest
 		wantErr bool
 	}{
-		{"valid", Manifest{Version: "0.1.4", SHA256: validSHA, URL: prefix + "a.exe", Size: 100}, false},
-		{"valid no size", Manifest{Version: "0.1.4", SHA256: validSHA, URL: prefix + "a.exe"}, false},
-		{"wrong host", Manifest{Version: "0.1.4", SHA256: validSHA, URL: "https://evil.test/a.exe"}, true},
+		{"valid", Manifest{Version: "0.1.4", SHA256: validSHA, URL: prefix + "WheelForm%20Studio%20Setup%200.1.4.exe", Size: 100}, false},
+		{"missing size", Manifest{Version: "0.1.4", SHA256: validSHA, URL: prefix + "WheelForm%20Studio%20Setup%200.1.4.exe"}, true},
+		{"wrong filename", Manifest{Version: "0.1.4", SHA256: validSHA, URL: prefix + "other.exe", Size: 100}, true},
+        {"wrong version filename", Manifest{Version: "0.1.4", SHA256: validSHA, URL: prefix + "WheelForm%20Studio%20Setup%200.1.3.exe", Size: 100}, true},
+        {"wrong host", Manifest{Version: "0.1.4", SHA256: validSHA, URL: "https://evil.test/a.exe"}, true},
 		{"wrong path under same host", Manifest{Version: "0.1.4", SHA256: validSHA, URL: "https://raw.githubusercontent.com/Kisereyli/app-updates/main/Husk/a.exe"}, true},
-		{"short digest", Manifest{Version: "0.1.4", SHA256: "abc123", URL: prefix + "a.exe"}, true},
-		{"non-hex digest", Manifest{Version: "0.1.4", SHA256: "zzzz" + validSHA[4:], URL: prefix + "a.exe"}, true},
-		{"negative size", Manifest{Version: "0.1.4", SHA256: validSHA, URL: prefix + "a.exe", Size: -1}, true},
-		{"oversized", Manifest{Version: "0.1.4", SHA256: validSHA, URL: prefix + "a.exe", Size: MaxInstallerBytes + 1}, true},
-		{"missing version", Manifest{SHA256: validSHA, URL: prefix + "a.exe"}, true},
+		{"short digest", Manifest{Version: "0.1.4", SHA256: "abc123", URL: prefix + "WheelForm%20Studio%20Setup%200.1.4.exe"}, true},
+		{"non-hex digest", Manifest{Version: "0.1.4", SHA256: "zzzz" + validSHA[4:], URL: prefix + "WheelForm%20Studio%20Setup%200.1.4.exe"}, true},
+		{"negative size", Manifest{Version: "0.1.4", SHA256: validSHA, URL: prefix + "WheelForm%20Studio%20Setup%200.1.4.exe", Size: -1}, true},
+		{"oversized", Manifest{Version: "0.1.4", SHA256: validSHA, URL: prefix + "WheelForm%20Studio%20Setup%200.1.4.exe", Size: MaxInstallerBytes + 1}, true},
+		{"missing version", Manifest{SHA256: validSHA, URL: prefix + "WheelForm%20Studio%20Setup%200.1.4.exe"}, true},
 	}
 	for _, c := range cases {
 		_, err := ValidateManifest(c.m, prefix, MaxInstallerBytes)
@@ -319,7 +321,7 @@ func TestGuard_OnlyOneWinnerUnderRace(t *testing.T) {
 func TestCheck_UpdateAvailable(t *testing.T) {
 	const prefix = "https://feed.test/WheelForm%20Studio/"
 	payload := []byte("installer")
-	m := Manifest{Version: "0.2.0", SHA256: sha256hex(payload), URL: prefix + "WheelForm Studio Setup 0.2.0.exe", Size: int64(len(payload))}
+	m := Manifest{Version: "0.2.0", SHA256: sha256hex(payload), URL: prefix + "WheelForm%20Studio%20Setup%200.2.0.exe", Size: int64(len(payload))}
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		_ = json.NewEncoder(w).Encode(m)
 	}))
@@ -336,7 +338,7 @@ func TestCheck_UpdateAvailable(t *testing.T) {
 
 func TestCheck_NoUpdateWhenNotNewer(t *testing.T) {
 	const prefix = "https://feed.test/WheelForm%20Studio/"
-	m := Manifest{Version: "0.1.3", SHA256: "x", URL: prefix + "a.exe"}
+	m := Manifest{Version: "0.1.3", SHA256: "x", URL: prefix + "WheelForm%20Studio%20Setup%200.1.4.exe"}
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		_ = json.NewEncoder(w).Encode(m)
 	}))
