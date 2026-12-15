@@ -447,7 +447,7 @@ func main(){
 		}
 	}
 
-	go cmd.Wait();for i:=0;i<120;i++{if w:=findWindow();w!=0{hwnd.Store(w);borderless(w);applyWindowIcon(w);break};time.Sleep(250*time.Millisecond)};if hwnd.Load()==0{die(fmt.Errorf("Could not locate WheelForm's desktop window."))}
+	go cmd.Wait();for i:=0;i<120;i++{if w:=findWindow();w!=0{hwnd.Store(w);applyWindowIcon(w);break};time.Sleep(250*time.Millisecond)};if hwnd.Load()==0{die(fmt.Errorf("Could not locate WheelForm's desktop window."))}
 	go func(){checkUpdate(false);ticker:=time.NewTicker(6*time.Hour);defer ticker.Stop();for range ticker.C{checkUpdate(false)}}()
 
 	var lastSaved winState

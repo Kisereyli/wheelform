@@ -1,0 +1,9 @@
+# Private build staging and approved releases
+
+Every successful build creates an ordinary CI artifact and a private, immutable branch named builds/<workflow-run-id>-<run-attempt>. This branch contains the exact executables, BUILD_INFO.txt and SHA256SUMS.txt. The build job has read-only permissions; only the separate staging job can write to the private source repository. Staging does not publish anything to app-updates.
+
+After Caleb confirms the exact candidate passed Windows testing, the release operator can read the versioned full setup and web setup directly from that private branch using GitHub's file API with base64 encoding, verify their SHA-256 and size against the staged checksum file, and transfer the binary blobs into the shared repository. Generate latest.json using the exact filename, verified digest, size, notes and canonical raw URL. Commit the files and manifest together in one tree update, rejecting any version downgrade or versioned installer overwrite. Do not modify other application folders. Verify the committed files and feed after the push. Existing versions are not deleted. No cross-repository personal access token is needed and no manual installer upload or manifest generation is required from Caleb.
+
+Candidate test: install the exact CI artifact, verify version and wheel generation/export, verify one set of window controls, close the editor, and confirm existing projects survive. For the 0.1.5-to-0.1.6 automatic migration, separately verify actual download/install-on-close once the approved candidate is published.
+
+Window controls: 0.1.5 displayed Chromium's native title bar plus the editor's custom controls on Caleb's Windows setup. For 0.1.6 the native window frame is retained and duplicate editor window buttons hidden. This is a deliberate compatibility fallback until a true borderless host can be tested; the layout, branding, native resize and update controls are preserved.

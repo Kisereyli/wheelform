@@ -64,15 +64,43 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: wheelform-windows-${{ env.VERSION }}-${{ github.sha }}
+          name: wheelform-windows-${{ env.VERSION }}-${{ github.sha }}-${{ github.run_attempt }}
           path: dist/
-      # Publishing the built installer + manifest into Kisereyli/app-updates is
-      # NOT automated here on purpose. That shared repo's own rule is: never
-      # publish a manifest before its matching installer has been verified on
-      # real Windows hardware. This job only builds and uploads an artifact for
-      # testing; publishing is a separate, explicitly-approved step a human (or
-      # Claude, once Caleb confirms the exact build installs and updates
-      # correctly on real Windows hardware) runs locally with
-      # tools/publish_release.sh. An earlier workflow in Kisereyli/app-updates
-      # (wheelform-update.yml) used to auto-publish on any push to that path
-      # with no such check - it has been removed for exactly that reason.
+
+  stage-private:
+    # Private, immutable staging branch containing the exact CI artifacts.
+    # No access token for the shared public repo, and no public publication.
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: wheelform-windows-*-${{ github.sha }}-${{ github.run_attempt }}
+          merge-multiple: true
+          path: staged-dist
+      - name: Verify and stage the exact tested-candidate binaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          (
+            cd staged-dist
+            sha256sum -c SHA256SUMS.txt
+          )
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          entries=$(mktemp)
+          for file in staged-dist/*.exe staged-dist/BUILD_INFO.txt staged-dist/SHA256SUMS.txt; do
+            test -f "$file"
+            sha=$(git hash-object -w -- "$file")
+            printf '100644 blob %s\t%s\n' "$sha" "$(basename "$file")" >> "$entries"
+          done
+          tree=$(git mktree < "$entries")
+          rm -f "$entries"
+          commit=$(printf 'Private Windows candidate %s run %s attempt %s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" | git commit-tree "$tree")
+          branch="builds/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git push origin "$commit:refs/heads/$branch"
+          printf 'Private staging branch: `%s`\n\nCandidate commit: `%s`\n' "$branch" "$commit" >> "$GITHUB_STEP_SUMMARY"
+          echo 'Public feed unchanged. Windows testing and explicit approval are still required.' >> "$GITHUB_STEP_SUMMARY"
