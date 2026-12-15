@@ -45,6 +45,23 @@ func findWindow()uintptr{var found uintptr;cb:=syscall.NewCallback(func(w,l uint
 // anchor a visible border to. This is the one change here that's genuinely
 // unverifiable without seeing it rendered - flagged in the Windows testing
 // checklist as the first thing to look at.
+// The browser owns the visible HWND. Set its window icons from our embedded
+// WF resource as well as using the matching page favicon. The handles remain
+// valid for the lifetime of this launcher; shared icons need no destruction.
+func applyWindowIcon(w uintptr) {
+    module,_,_ := k32.NewProc("GetModuleHandleW").Call(0)
+    if module == 0 { return }
+    name,_ := syscall.UTF16PtrFromString("APP")
+    load := u.NewProc("LoadImageW")
+    send := u.NewProc("SendMessageTimeoutW")
+    for _,v := range [][3]uintptr{{0,16,16},{1,32,32}} {
+        icon,_,_ := load.Call(module,uintptr(unsafe.Pointer(name)),1,v[1],v[2],0x8000)
+        if icon != 0 {
+            var result uintptr
+            send.Call(w,0x0080,v[0],icon,0x0002,1000,uintptr(unsafe.Pointer(&result)))
+        }
+    }
+}
 func borderless(w uintptr){// GWL_STYLE is -16.
  idx:=int32(-16);s,_,_:=getStyle.Call(w,uintptr(int64(idx)));s &^= 0x00C00000|0x00080000;setStyle.Call(w,uintptr(int64(idx)),s);setPos.Call(w,0,0,0,0,0,0x0020|0x0001|0x0002|0x0004);show.Call(w,3)}
 func windowAction(a string){w:=hwnd.Load();if w==0{return};switch a{case "minimize":show.Call(w,6);case "maximize":z,_,_:=zoom.Call(w);if z!=0{show.Call(w,9)}else{show.Call(w,3)};case "closeWindow":post.Call(w,0x0010,0,0);case "drag":z,_,_:=zoom.Call(w);if z!=0{return};var p struct{X,Y int32};cursor.Call(uintptr(unsafe.Pointer(&p)));release.Call();post.Call(w,0x00A1,2,uintptr(uint32(uint16(p.X))|uint32(uint16(p.Y))<<16))}}
@@ -333,7 +350,7 @@ func main(){
 		}
 	}
 
-	go cmd.Wait();for i:=0;i<120;i++{if w:=findWindow();w!=0{hwnd.Store(w);borderless(w);break};time.Sleep(250*time.Millisecond)};if hwnd.Load()==0{die(fmt.Errorf("Could not locate WheelForm's desktop window."))}
+	go cmd.Wait();for i:=0;i<120;i++{if w:=findWindow();w!=0{hwnd.Store(w);borderless(w);applyWindowIcon(w);break};time.Sleep(250*time.Millisecond)};if hwnd.Load()==0{die(fmt.Errorf("Could not locate WheelForm's desktop window."))}
 	go func(){checkUpdate(false);ticker:=time.NewTicker(6*time.Hour);defer ticker.Stop();for range ticker.C{checkUpdate(false)}}()
 
 	var lastSaved winState
