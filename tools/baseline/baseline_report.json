@@ -1,0 +1,1738 @@
+{
+  "generated_at": "2026-12-15T07:52:15Z",
+  "cases": [
+    {
+      "name": "simple_five_spoke",
+      "kind": "parametric",
+      "state_overrides": {
+        "spokes": 5,
+        "split": 0,
+        "sweep": 0,
+        "spokeWidth": 45,
+        "crown": 0
+      },
+      "generation_time_s": 0.111,
+      "triangle_count": 16772,
+      "mesh_component_fingerprint": "1440,2592,1728,1152,1960,1580,1580,1580,1580,1580",
+      "quality": {
+        "edges": 0,
+        "degenerate": 0,
+        "nonfinite": 0,
+        "fitmentOK": true,
+        "spokeBandMaskIoU": null,
+        "fitInfo": null,
+        "parts": [
+          {
+            "name": "Barrel",
+            "triangles": 1440,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.003924301570632648
+          },
+          {
+            "name": "Front_lip",
+            "triangles": 2592,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0009220115352681288
+          },
+          {
+            "name": "Rear_flange",
+            "triangles": 1728,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0003878225553329438
+          },
+          {
+            "name": "Face_outer_ring",
+            "triangles": 1152,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0003396818265418789
+          },
+          {
+            "name": "Hub_with_bore_and_lug_holes",
+            "triangles": 1960,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0003591680483284668
+          },
+          {
+            "name": "Spoke_1",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 6.869480448841686e-05
+          },
+          {
+            "name": "Spoke_2",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 6.869480448841714e-05
+          },
+          {
+            "name": "Spoke_3",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 6.869480448841614e-05
+          },
+          {
+            "name": "Spoke_4",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 6.869480448841767e-05
+          },
+          {
+            "name": "Spoke_5",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 6.869480448841709e-05
+          }
+        ]
+      }
+    },
+    {
+      "name": "sculpted_five_spoke",
+      "kind": "parametric",
+      "state_overrides": {
+        "spokes": 5,
+        "split": 0,
+        "sweep": 18,
+        "spokeWidth": 38,
+        "crown": 6
+      },
+      "generation_time_s": 0.12,
+      "triangle_count": 16772,
+      "mesh_component_fingerprint": "1440,2592,1728,1152,1960,1580,1580,1580,1580,1580",
+      "quality": {
+        "edges": 0,
+        "degenerate": 0,
+        "nonfinite": 0,
+        "fitmentOK": true,
+        "spokeBandMaskIoU": null,
+        "fitInfo": null,
+        "parts": [
+          {
+            "name": "Barrel",
+            "triangles": 1440,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.003924301570632648
+          },
+          {
+            "name": "Front_lip",
+            "triangles": 2592,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0009220115352681288
+          },
+          {
+            "name": "Rear_flange",
+            "triangles": 1728,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0003878225553329438
+          },
+          {
+            "name": "Face_outer_ring",
+            "triangles": 1152,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0003396818265418789
+          },
+          {
+            "name": "Hub_with_bore_and_lug_holes",
+            "triangles": 1960,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0003591680483284668
+          },
+          {
+            "name": "Spoke_1",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 8.455343618098318e-05
+          },
+          {
+            "name": "Spoke_2",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 8.455343618098272e-05
+          },
+          {
+            "name": "Spoke_3",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 8.455343618098329e-05
+          },
+          {
+            "name": "Spoke_4",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 8.455343618098345e-05
+          },
+          {
+            "name": "Spoke_5",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 8.455343618098294e-05
+          }
+        ]
+      }
+    },
+    {
+      "name": "six_spoke",
+      "kind": "parametric",
+      "state_overrides": {
+        "spokes": 6,
+        "split": 0,
+        "sweep": 0,
+        "spokeWidth": 40,
+        "crown": 2
+      },
+      "generation_time_s": 0.085,
+      "triangle_count": 18352,
+      "mesh_component_fingerprint": "1440,2592,1728,1152,1960,1580,1580,1580,1580,1580,1580",
+      "quality": {
+        "edges": 0,
+        "degenerate": 0,
+        "nonfinite": 0,
+        "fitmentOK": true,
+        "spokeBandMaskIoU": null,
+        "fitInfo": null,
+        "parts": [
+          {
+            "name": "Barrel",
+            "triangles": 1440,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.003924301570632648
+          },
+          {
+            "name": "Front_lip",
+            "triangles": 2592,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0009220115352681288
+          },
+          {
+            "name": "Rear_flange",
+            "triangles": 1728,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0003878225553329438
+          },
+          {
+            "name": "Face_outer_ring",
+            "triangles": 1152,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0003396818265418789
+          },
+          {
+            "name": "Hub_with_bore_and_lug_holes",
+            "triangles": 1960,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0003591680483284668
+          },
+          {
+            "name": "Spoke_1",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.037820699472812e-05
+          },
+          {
+            "name": "Spoke_2",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.037820699472762e-05
+          },
+          {
+            "name": "Spoke_3",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.037820699472908e-05
+          },
+          {
+            "name": "Spoke_4",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.037820699472802e-05
+          },
+          {
+            "name": "Spoke_5",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.037820699472764e-05
+          },
+          {
+            "name": "Spoke_6",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.037820699472825e-05
+          }
+        ]
+      }
+    },
+    {
+      "name": "multi_spoke_ten",
+      "kind": "parametric",
+      "state_overrides": {
+        "spokes": 10,
+        "split": 0,
+        "sweep": 0,
+        "spokeWidth": 20,
+        "crown": 0
+      },
+      "generation_time_s": 0.081,
+      "triangle_count": 24672,
+      "mesh_component_fingerprint": "1440,2592,1728,1152,1960,1580,1580,1580,1580,1580,1580,1580,1580,1580,1580",
+      "quality": {
+        "edges": 0,
+        "degenerate": 0,
+        "nonfinite": 0,
+        "fitmentOK": true,
+        "spokeBandMaskIoU": null,
+        "fitInfo": null,
+        "parts": [
+          {
+            "name": "Barrel",
+            "triangles": 1440,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.003924301570632648
+          },
+          {
+            "name": "Front_lip",
+            "triangles": 2592,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0009220115352681288
+          },
+          {
+            "name": "Rear_flange",
+            "triangles": 1728,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0003878225553329438
+          },
+          {
+            "name": "Face_outer_ring",
+            "triangles": 1152,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0003396818265418789
+          },
+          {
+            "name": "Hub_with_bore_and_lug_holes",
+            "triangles": 1960,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0003591680483284668
+          },
+          {
+            "name": "Spoke_1",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 3.0531024217074136e-05
+          },
+          {
+            "name": "Spoke_2",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 3.053102421707525e-05
+          },
+          {
+            "name": "Spoke_3",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 3.05310242170738e-05
+          },
+          {
+            "name": "Spoke_4",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 3.053102421707481e-05
+          },
+          {
+            "name": "Spoke_5",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 3.053102421707451e-05
+          },
+          {
+            "name": "Spoke_6",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 3.053102421707421e-05
+          },
+          {
+            "name": "Spoke_7",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 3.053102421707441e-05
+          },
+          {
+            "name": "Spoke_8",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 3.0531024217074367e-05
+          },
+          {
+            "name": "Spoke_9",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 3.0531024217074936e-05
+          },
+          {
+            "name": "Spoke_10",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 3.053102421707496e-05
+          }
+        ]
+      }
+    },
+    {
+      "name": "split_spoke",
+      "kind": "parametric",
+      "state_overrides": {
+        "spokes": 5,
+        "split": 1,
+        "sweep": 8,
+        "spokeWidth": 32,
+        "crown": 2
+      },
+      "generation_time_s": 0.081,
+      "triangle_count": 24672,
+      "mesh_component_fingerprint": "1440,2592,1728,1152,1960,1580,1580,1580,1580,1580,1580,1580,1580,1580,1580",
+      "quality": {
+        "edges": 0,
+        "degenerate": 0,
+        "nonfinite": 0,
+        "fitmentOK": true,
+        "spokeBandMaskIoU": null,
+        "fitInfo": null,
+        "parts": [
+          {
+            "name": "Barrel",
+            "triangles": 1440,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.003924301570632648
+          },
+          {
+            "name": "Front_lip",
+            "triangles": 2592,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0009220115352681288
+          },
+          {
+            "name": "Rear_flange",
+            "triangles": 1728,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0003878225553329438
+          },
+          {
+            "name": "Face_outer_ring",
+            "triangles": 1152,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0003396818265418789
+          },
+          {
+            "name": "Hub_with_bore_and_lug_holes",
+            "triangles": 1960,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0003591680483284668
+          },
+          {
+            "name": "Spoke_1_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 5.630206970995985e-05
+          },
+          {
+            "name": "Spoke_1_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 5.629913792102332e-05
+          },
+          {
+            "name": "Spoke_2_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 5.63020697099598e-05
+          },
+          {
+            "name": "Spoke_2_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 5.629913792102298e-05
+          },
+          {
+            "name": "Spoke_3_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 5.630206970995934e-05
+          },
+          {
+            "name": "Spoke_3_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 5.6299137921023456e-05
+          },
+          {
+            "name": "Spoke_4_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 5.630206970996072e-05
+          },
+          {
+            "name": "Spoke_4_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 5.62991379210226e-05
+          },
+          {
+            "name": "Spoke_5_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 5.630206970996021e-05
+          },
+          {
+            "name": "Spoke_5_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 5.6299137921022745e-05
+          }
+        ]
+      }
+    },
+    {
+      "name": "deep_dish",
+      "kind": "parametric",
+      "state_overrides": {
+        "spokes": 5,
+        "split": 0,
+        "sweep": 0,
+        "spokeWidth": 45,
+        "lip": 55,
+        "dish": 60
+      },
+      "generation_time_s": 0.091,
+      "triangle_count": 16772,
+      "mesh_component_fingerprint": "1440,2592,1728,1152,1960,1580,1580,1580,1580,1580",
+      "quality": {
+        "edges": 0,
+        "degenerate": 0,
+        "nonfinite": 0,
+        "fitmentOK": true,
+        "spokeBandMaskIoU": null,
+        "fitInfo": null,
+        "parts": [
+          {
+            "name": "Barrel",
+            "triangles": 1440,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.003924301570632648
+          },
+          {
+            "name": "Front_lip",
+            "triangles": 2592,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.001080699564413504
+          },
+          {
+            "name": "Rear_flange",
+            "triangles": 1728,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0003878225553329438
+          },
+          {
+            "name": "Face_outer_ring",
+            "triangles": 1152,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.00033968182654189205
+          },
+          {
+            "name": "Hub_with_bore_and_lug_holes",
+            "triangles": 1960,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0003591680483284669
+          },
+          {
+            "name": "Spoke_1",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.917548286906935e-05
+          },
+          {
+            "name": "Spoke_2",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.917548286906911e-05
+          },
+          {
+            "name": "Spoke_3",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.917548286906895e-05
+          },
+          {
+            "name": "Spoke_4",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.917548286906866e-05
+          },
+          {
+            "name": "Spoke_5",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.917548286906919e-05
+          }
+        ]
+      }
+    },
+    {
+      "name": "complex_mesh",
+      "kind": "parametric",
+      "state_overrides": {
+        "spokes": 7,
+        "split": 1,
+        "sweep": 24,
+        "spokeWidth": 28,
+        "crown": 10,
+        "detail": "high"
+      },
+      "generation_time_s": 0.084,
+      "triangle_count": 30992,
+      "mesh_component_fingerprint": "1440,2592,1728,1152,1960,1580,1580,1580,1580,1580,1580,1580,1580,1580,1580,1580,1580,1580,1580",
+      "quality": {
+        "edges": 0,
+        "degenerate": 0,
+        "nonfinite": 0,
+        "fitmentOK": true,
+        "spokeBandMaskIoU": null,
+        "fitInfo": null,
+        "parts": [
+          {
+            "name": "Barrel",
+            "triangles": 1440,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.003924301570632648
+          },
+          {
+            "name": "Front_lip",
+            "triangles": 2592,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.001080699564413504
+          },
+          {
+            "name": "Rear_flange",
+            "triangles": 1728,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0003878225553329438
+          },
+          {
+            "name": "Face_outer_ring",
+            "triangles": 1152,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.00033968182654189205
+          },
+          {
+            "name": "Hub_with_bore_and_lug_holes",
+            "triangles": 1960,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0003591680483284669
+          },
+          {
+            "name": "Spoke_1_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.533779720359022e-05
+          },
+          {
+            "name": "Spoke_1_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.532760442495563e-05
+          },
+          {
+            "name": "Spoke_2_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.533779720358982e-05
+          },
+          {
+            "name": "Spoke_2_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.532760442495547e-05
+          },
+          {
+            "name": "Spoke_3_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.533779720358945e-05
+          },
+          {
+            "name": "Spoke_3_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.5327604424956e-05
+          },
+          {
+            "name": "Spoke_4_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.533779720359055e-05
+          },
+          {
+            "name": "Spoke_4_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.532760442495553e-05
+          },
+          {
+            "name": "Spoke_5_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.533779720359014e-05
+          },
+          {
+            "name": "Spoke_5_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.532760442495523e-05
+          },
+          {
+            "name": "Spoke_6_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.533779720359028e-05
+          },
+          {
+            "name": "Spoke_6_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.532760442495469e-05
+          },
+          {
+            "name": "Spoke_7_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.533779720358967e-05
+          },
+          {
+            "name": "Spoke_7_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.532760442495526e-05
+          }
+        ]
+      }
+    },
+    {
+      "name": "finish_silver",
+      "kind": "material",
+      "quality": {
+        "edges": 0,
+        "degenerate": 0,
+        "nonfinite": 0,
+        "fitmentOK": true,
+        "spokeBandMaskIoU": null,
+        "fitInfo": null,
+        "parts": [
+          {
+            "name": "Barrel",
+            "triangles": 1440,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.003924301570632648
+          },
+          {
+            "name": "Front_lip",
+            "triangles": 2592,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.001080699564413504
+          },
+          {
+            "name": "Rear_flange",
+            "triangles": 1728,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0003878225553329438
+          },
+          {
+            "name": "Face_outer_ring",
+            "triangles": 1152,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.00033968182654189205
+          },
+          {
+            "name": "Hub_with_bore_and_lug_holes",
+            "triangles": 1960,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0003591680483284669
+          },
+          {
+            "name": "Spoke_1_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.533779720359022e-05
+          },
+          {
+            "name": "Spoke_1_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.532760442495563e-05
+          },
+          {
+            "name": "Spoke_2_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.533779720358982e-05
+          },
+          {
+            "name": "Spoke_2_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.532760442495547e-05
+          },
+          {
+            "name": "Spoke_3_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.533779720358945e-05
+          },
+          {
+            "name": "Spoke_3_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.5327604424956e-05
+          },
+          {
+            "name": "Spoke_4_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.533779720359055e-05
+          },
+          {
+            "name": "Spoke_4_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.532760442495553e-05
+          },
+          {
+            "name": "Spoke_5_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.533779720359014e-05
+          },
+          {
+            "name": "Spoke_5_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.532760442495523e-05
+          },
+          {
+            "name": "Spoke_6_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.533779720359028e-05
+          },
+          {
+            "name": "Spoke_6_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.532760442495469e-05
+          },
+          {
+            "name": "Spoke_7_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.533779720358967e-05
+          },
+          {
+            "name": "Spoke_7_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.532760442495526e-05
+          }
+        ]
+      }
+    },
+    {
+      "name": "finish_black",
+      "kind": "material",
+      "quality": {
+        "edges": 0,
+        "degenerate": 0,
+        "nonfinite": 0,
+        "fitmentOK": true,
+        "spokeBandMaskIoU": null,
+        "fitInfo": null,
+        "parts": [
+          {
+            "name": "Barrel",
+            "triangles": 1440,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.003924301570632648
+          },
+          {
+            "name": "Front_lip",
+            "triangles": 2592,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.001080699564413504
+          },
+          {
+            "name": "Rear_flange",
+            "triangles": 1728,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0003878225553329438
+          },
+          {
+            "name": "Face_outer_ring",
+            "triangles": 1152,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.00033968182654189205
+          },
+          {
+            "name": "Hub_with_bore_and_lug_holes",
+            "triangles": 1960,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0003591680483284669
+          },
+          {
+            "name": "Spoke_1_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.533779720359022e-05
+          },
+          {
+            "name": "Spoke_1_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.532760442495563e-05
+          },
+          {
+            "name": "Spoke_2_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.533779720358982e-05
+          },
+          {
+            "name": "Spoke_2_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.532760442495547e-05
+          },
+          {
+            "name": "Spoke_3_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.533779720358945e-05
+          },
+          {
+            "name": "Spoke_3_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.5327604424956e-05
+          },
+          {
+            "name": "Spoke_4_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.533779720359055e-05
+          },
+          {
+            "name": "Spoke_4_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.532760442495553e-05
+          },
+          {
+            "name": "Spoke_5_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.533779720359014e-05
+          },
+          {
+            "name": "Spoke_5_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.532760442495523e-05
+          },
+          {
+            "name": "Spoke_6_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.533779720359028e-05
+          },
+          {
+            "name": "Spoke_6_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.532760442495469e-05
+          },
+          {
+            "name": "Spoke_7_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.533779720358967e-05
+          },
+          {
+            "name": "Spoke_7_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.532760442495526e-05
+          }
+        ]
+      }
+    },
+    {
+      "name": "finish_bronze",
+      "kind": "material",
+      "quality": {
+        "edges": 0,
+        "degenerate": 0,
+        "nonfinite": 0,
+        "fitmentOK": true,
+        "spokeBandMaskIoU": null,
+        "fitInfo": null,
+        "parts": [
+          {
+            "name": "Barrel",
+            "triangles": 1440,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.003924301570632648
+          },
+          {
+            "name": "Front_lip",
+            "triangles": 2592,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.001080699564413504
+          },
+          {
+            "name": "Rear_flange",
+            "triangles": 1728,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0003878225553329438
+          },
+          {
+            "name": "Face_outer_ring",
+            "triangles": 1152,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.00033968182654189205
+          },
+          {
+            "name": "Hub_with_bore_and_lug_holes",
+            "triangles": 1960,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0003591680483284669
+          },
+          {
+            "name": "Spoke_1_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.533779720359022e-05
+          },
+          {
+            "name": "Spoke_1_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.532760442495563e-05
+          },
+          {
+            "name": "Spoke_2_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.533779720358982e-05
+          },
+          {
+            "name": "Spoke_2_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.532760442495547e-05
+          },
+          {
+            "name": "Spoke_3_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.533779720358945e-05
+          },
+          {
+            "name": "Spoke_3_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.5327604424956e-05
+          },
+          {
+            "name": "Spoke_4_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.533779720359055e-05
+          },
+          {
+            "name": "Spoke_4_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.532760442495553e-05
+          },
+          {
+            "name": "Spoke_5_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.533779720359014e-05
+          },
+          {
+            "name": "Spoke_5_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.532760442495523e-05
+          },
+          {
+            "name": "Spoke_6_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.533779720359028e-05
+          },
+          {
+            "name": "Spoke_6_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.532760442495469e-05
+          },
+          {
+            "name": "Spoke_7_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.533779720358967e-05
+          },
+          {
+            "name": "Spoke_7_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.532760442495526e-05
+          }
+        ]
+      }
+    },
+    {
+      "name": "finish_gunmetal",
+      "kind": "material",
+      "quality": {
+        "edges": 0,
+        "degenerate": 0,
+        "nonfinite": 0,
+        "fitmentOK": true,
+        "spokeBandMaskIoU": null,
+        "fitInfo": null,
+        "parts": [
+          {
+            "name": "Barrel",
+            "triangles": 1440,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.003924301570632648
+          },
+          {
+            "name": "Front_lip",
+            "triangles": 2592,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.001080699564413504
+          },
+          {
+            "name": "Rear_flange",
+            "triangles": 1728,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0003878225553329438
+          },
+          {
+            "name": "Face_outer_ring",
+            "triangles": 1152,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.00033968182654189205
+          },
+          {
+            "name": "Hub_with_bore_and_lug_holes",
+            "triangles": 1960,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0003591680483284669
+          },
+          {
+            "name": "Spoke_1_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.533779720359022e-05
+          },
+          {
+            "name": "Spoke_1_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.532760442495563e-05
+          },
+          {
+            "name": "Spoke_2_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.533779720358982e-05
+          },
+          {
+            "name": "Spoke_2_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.532760442495547e-05
+          },
+          {
+            "name": "Spoke_3_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.533779720358945e-05
+          },
+          {
+            "name": "Spoke_3_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.5327604424956e-05
+          },
+          {
+            "name": "Spoke_4_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.533779720359055e-05
+          },
+          {
+            "name": "Spoke_4_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.532760442495553e-05
+          },
+          {
+            "name": "Spoke_5_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.533779720359014e-05
+          },
+          {
+            "name": "Spoke_5_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.532760442495523e-05
+          },
+          {
+            "name": "Spoke_6_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.533779720359028e-05
+          },
+          {
+            "name": "Spoke_6_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.532760442495469e-05
+          },
+          {
+            "name": "Spoke_7_A",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.533779720358967e-05
+          },
+          {
+            "name": "Spoke_7_B",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 7.532760442495526e-05
+          }
+        ]
+      }
+    },
+    {
+      "name": "photo_simple_five_spoke",
+      "kind": "photo",
+      "source": "synthetic:sample-generator",
+      "generation_time_s": 0.578,
+      "trace_status": "Traced 5 repeated spokes; 13/21 usable radial rows. Same-count baseline: 79%. Depth remains estimated from manual controls. Split pairs may require manual reconstruction.",
+      "trace_applied": true,
+      "rejected": false,
+      "quality": {
+        "edges": 0,
+        "degenerate": 0,
+        "nonfinite": 0,
+        "fitmentOK": true,
+        "spokeBandMaskIoU": 0.9730141156933296,
+        "fitInfo": {
+          "validRows": 13,
+          "totalRows": 21,
+          "symmetry": 0.9957936507936503,
+          "candidates": [
+            {
+              "count": 5,
+              "score": 0.2647534962580191
+            },
+            {
+              "count": 10,
+              "score": 0.10941197788072042
+            },
+            {
+              "count": 20,
+              "score": 0.05437833497945108
+            }
+          ],
+          "baselineIoU": 0.7891583054626533,
+          "source": "calibrated front image; thresholded symmetry fit",
+          "threshold": 45,
+          "background": "dark",
+          "candidateIoU": 0.9730141156933296
+        },
+        "parts": [
+          {
+            "name": "Barrel",
+            "triangles": 1440,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.003924301570632648
+          },
+          {
+            "name": "Front_lip",
+            "triangles": 2592,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.001080699564413504
+          },
+          {
+            "name": "Rear_flange",
+            "triangles": 1728,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0003878225553329438
+          },
+          {
+            "name": "Face_outer_ring",
+            "triangles": 1152,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.00033968182654189205
+          },
+          {
+            "name": "Hub_with_bore_and_lug_holes",
+            "triangles": 1960,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0003591680483284669
+          },
+          {
+            "name": "Traced_spoke_1",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.00015027393320322124
+          },
+          {
+            "name": "Traced_spoke_2",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.00015027393320322179
+          },
+          {
+            "name": "Traced_spoke_3",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.00015027393320322143
+          },
+          {
+            "name": "Traced_spoke_4",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0001502739332032211
+          },
+          {
+            "name": "Traced_spoke_5",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.00015027393320322122
+          }
+        ]
+      }
+    },
+    {
+      "name": "photo_deep_dish",
+      "kind": "photo",
+      "source": "synthetic:sample-generator",
+      "generation_time_s": 0.66,
+      "trace_status": "Traced 5 repeated spokes; 13/21 usable radial rows. Same-count baseline: 79%. Depth remains estimated from manual controls. Split pairs may require manual reconstruction.",
+      "trace_applied": true,
+      "rejected": false,
+      "quality": {
+        "edges": 0,
+        "degenerate": 0,
+        "nonfinite": 0,
+        "fitmentOK": true,
+        "spokeBandMaskIoU": 0.9730141156933296,
+        "fitInfo": {
+          "validRows": 13,
+          "totalRows": 21,
+          "symmetry": 0.9957936507936503,
+          "candidates": [
+            {
+              "count": 5,
+              "score": 0.2647534962580191
+            },
+            {
+              "count": 10,
+              "score": 0.10941197788072042
+            },
+            {
+              "count": 20,
+              "score": 0.05437833497945108
+            }
+          ],
+          "baselineIoU": 0.7891583054626533,
+          "source": "calibrated front image; thresholded symmetry fit",
+          "threshold": 45,
+          "background": "dark",
+          "candidateIoU": 0.9730141156933296
+        },
+        "parts": [
+          {
+            "name": "Barrel",
+            "triangles": 1440,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.003924301570632648
+          },
+          {
+            "name": "Front_lip",
+            "triangles": 2592,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.001080699564413504
+          },
+          {
+            "name": "Rear_flange",
+            "triangles": 1728,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0003878225553329438
+          },
+          {
+            "name": "Face_outer_ring",
+            "triangles": 1152,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.00033968182654189205
+          },
+          {
+            "name": "Hub_with_bore_and_lug_holes",
+            "triangles": 1960,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0003591680483284669
+          },
+          {
+            "name": "Traced_spoke_1",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.00015027393320322124
+          },
+          {
+            "name": "Traced_spoke_2",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.00015027393320322179
+          },
+          {
+            "name": "Traced_spoke_3",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.00015027393320322143
+          },
+          {
+            "name": "Traced_spoke_4",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0001502739332032211
+          },
+          {
+            "name": "Traced_spoke_5",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.00015027393320322122
+          }
+        ]
+      }
+    },
+    {
+      "name": "photo_complex_mesh",
+      "kind": "photo",
+      "source": "synthetic:sample-generator",
+      "generation_time_s": 0.659,
+      "trace_status": "Traced 5 repeated spokes; 13/21 usable radial rows. Same-count baseline: 79%. Depth remains estimated from manual controls. Split pairs may require manual reconstruction.",
+      "trace_applied": true,
+      "rejected": false,
+      "quality": {
+        "edges": 0,
+        "degenerate": 0,
+        "nonfinite": 0,
+        "fitmentOK": true,
+        "spokeBandMaskIoU": 0.9730141156933296,
+        "fitInfo": {
+          "validRows": 13,
+          "totalRows": 21,
+          "symmetry": 0.9957936507936503,
+          "candidates": [
+            {
+              "count": 5,
+              "score": 0.2647534962580191
+            },
+            {
+              "count": 10,
+              "score": 0.10941197788072042
+            },
+            {
+              "count": 20,
+              "score": 0.05437833497945108
+            }
+          ],
+          "baselineIoU": 0.7891583054626533,
+          "source": "calibrated front image; thresholded symmetry fit",
+          "threshold": 45,
+          "background": "dark",
+          "candidateIoU": 0.9730141156933296
+        },
+        "parts": [
+          {
+            "name": "Barrel",
+            "triangles": 1440,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.003924301570632648
+          },
+          {
+            "name": "Front_lip",
+            "triangles": 2592,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.001080699564413504
+          },
+          {
+            "name": "Rear_flange",
+            "triangles": 1728,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0003878225553329438
+          },
+          {
+            "name": "Face_outer_ring",
+            "triangles": 1152,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.00033968182654189205
+          },
+          {
+            "name": "Hub_with_bore_and_lug_holes",
+            "triangles": 1960,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0003591680483284669
+          },
+          {
+            "name": "Traced_spoke_1",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.00015027393320322124
+          },
+          {
+            "name": "Traced_spoke_2",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.00015027393320322179
+          },
+          {
+            "name": "Traced_spoke_3",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.00015027393320322143
+          },
+          {
+            "name": "Traced_spoke_4",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.0001502739332032211
+          },
+          {
+            "name": "Traced_spoke_5",
+            "triangles": 1580,
+            "nonmanifoldOrBoundaryEdges": 0,
+            "degenerate": 0,
+            "signedVolumeM3": 0.00015027393320322122
+          }
+        ]
+      }
+    },
+    {
+      "name": "photo_adverse_no_contrast",
+      "kind": "photo",
+      "source": "synthetic:flat-gray-adversarial",
+      "generation_time_s": 0.454,
+      "trace_status": "No photo reconstruction applied: Automatic calibration failed. Set centre and rim manually.",
+      "trace_applied": false,
+      "expected_outcome": "rejected (no usable contrast/edges to trace)"
+    }
+  ]
+}

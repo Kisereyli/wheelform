@@ -127,7 +127,12 @@ def run(photos_dir: pathlib.Path | None, out_path: pathlib.Path):
         # Photo/trace cases. If the caller supplied real photos (named
         # <case_name>.jpg/.png in --photos-dir), use those; otherwise fall
         # back to the app's own synthetic example generator, clearly
-        # labeled as synthetic in the report.
+        # labeled as synthetic in the report. Each case drives the actual
+        # "Generate from photo" button (auto-calibrates if needed, then
+        # traces) - the same path a real user takes - rather than just
+        # loading a photo and stopping, so a rejection is an outcome this
+        # harness can actually observe and record, not something it
+        # silently never reaches.
         photo_case_names = ["simple_five_spoke", "deep_dish", "complex_mesh"]
         for name in photo_case_names:
             real_photo = None
@@ -146,18 +151,56 @@ def run(photos_dir: pathlib.Path | None, out_path: pathlib.Path):
                 page.evaluate("() => { document.getElementById('sample').click(); }")
                 source = "synthetic:sample-generator"
             page.wait_for_timeout(200)
+            page.evaluate("() => { document.getElementById('generate').click(); }")
+            page.wait_for_timeout(200)
             elapsed = time.time() - t0
             quality = page.evaluate("() => quality")
             trace_status = page.evaluate("() => document.getElementById('traceStatus').textContent")
+            rejected = page.evaluate("() => !!(quality && quality.fitInfo && quality.fitInfo.rejected)")
+            trace_applied = page.evaluate("() => trace !== null")
             report["cases"].append({
                 "name": f"photo_{name}",
                 "kind": "photo",
                 "source": source,
                 "generation_time_s": round(elapsed, 3),
                 "trace_status": trace_status,
+                "trace_applied": trace_applied,
+                "rejected": rejected,
                 "quality": quality,
             })
-            print(f"photo/{name} ({source}): trace_status={trace_status!r}")
+            print(f"photo/{name} ({source}): rejected={rejected} trace_applied={trace_applied} status={trace_status!r}")
+
+        # Deliberately adverse case: a flat, near-zero-contrast synthetic
+        # "photo" that the pipeline should refuse rather than silently
+        # accept - this is here specifically to confirm the rejection path
+        # itself is exercised and recorded, not just the happy path.
+        t0 = time.time()
+        page.evaluate("""() => {
+            const c = document.createElement('canvas');
+            c.width = c.height = 600;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#808080';
+            ctx.fillRect(0, 0, 600, 600); // uniform flat gray: no edges, no contrast anywhere
+            return setPhoto(0, c.toDataURL());
+        }""")
+        page.wait_for_timeout(100)
+        page.evaluate("() => { document.getElementById('autoCal').click(); }")
+        page.wait_for_timeout(100)
+        page.evaluate("() => { document.getElementById('generate').click(); }")
+        page.wait_for_timeout(200)
+        elapsed = time.time() - t0
+        trace_status = page.evaluate("() => document.getElementById('traceStatus').textContent")
+        trace_applied = page.evaluate("() => trace !== null")
+        report["cases"].append({
+            "name": "photo_adverse_no_contrast",
+            "kind": "photo",
+            "source": "synthetic:flat-gray-adversarial",
+            "generation_time_s": round(elapsed, 3),
+            "trace_status": trace_status,
+            "trace_applied": trace_applied,
+            "expected_outcome": "rejected (no usable contrast/edges to trace)",
+        })
+        print(f"photo/adverse_no_contrast: trace_applied={trace_applied} status={trace_status!r}")
 
         browser.close()
 

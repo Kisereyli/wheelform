@@ -7,22 +7,29 @@ engine itself.
 
 ## Status
 
-**Written, not executed.** Running it needs Playwright's Chromium
-(`playwright install chromium`, roughly 150-300MB), and the environment this
-was written in was already critically low on disk space (a few hundred MB
-free) while doing the rest of this project's work - installing a browser
-there risked breaking other things. Run it yourself:
+**Executed on 2026-12-15** against the current engine - see
+`baseline_report.json` in this folder (committed to the repo; all synthetic,
+nothing restricted in it). Chromium turned out to already be present in
+that environment, so the disk-space concern below didn't end up blocking
+the run. Re-run it the same way after any future engine change:
 
 ```
 pip install playwright
-playwright install chromium
+playwright install chromium   # only if not already present
 python3 run_baseline.py --out baseline_report.json
 ```
 
-Before trusting the generated report, skim it for anything obviously wrong
-(a crash caught and logged as a case, an empty mesh) - this script has only
-been read-reviewed against the actual function names in `app/index.html`,
-not run.
+**I went looking for the real "WORK" wheel reference photos mentioned as
+having been used earlier in development (a Meister S1 3P is named in this
+repo's own top-level README) and could not find them anywhere in the
+environment** - not in uploads, not in any project folder. They were
+likely only ever present in an earlier, now-expired session (possibly one
+using ChatGPT, which originally built this app, rather than Claude). The
+run behind `baseline_report.json` is therefore **100% synthetic** - see
+the limitation below before treating it as a real-world baseline. If you
+still have those photos (or any real wheel photos) on your own machine,
+attach them and I'll re-run with `--photos-dir` to get a real baseline for
+the categories that actually need one.
 
 ## What it covers, and what it doesn't
 
@@ -46,3 +53,19 @@ For a baseline that means something for those categories, supply real
 reference photos with `--photos-dir`, named to match the case (e.g.
 `deep_dish.jpg`, `complex_mesh.jpg`) - the script uses a real photo in
 place of the synthetic one whenever one is provided.
+
+**Known limitation of the committed run:** without real photos, the
+`simple_five_spoke`, `deep_dish`, and `complex_mesh` "photo" cases all fall
+back to the exact same synthetic sample image - they are not three
+different wheels, just the same trace run three times under three names.
+Don't read the committed report as if it covers three distinct photo
+scenarios; it covers one, plus the parametric cases, plus the deliberate
+no-contrast rejection case below.
+
+The harness also includes one **deliberately adverse** case
+(`photo_adverse_no_contrast`): a flat, uniform-gray synthetic image with no
+edges at all, specifically to confirm the pipeline's rejection path is
+reached and recorded rather than just hoping it would be. In this run it
+correctly refused (auto-calibration failed with "Set centre and rim
+manually", since there's no rim edge to detect) rather than producing a
+bogus mesh.
