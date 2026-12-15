@@ -25,6 +25,28 @@ fi
 # build (e.g. a source zip extracted without .git).
 COMMIT=${COMMIT:-$(git rev-parse --short=12 HEAD 2>/dev/null || echo unknown)}
 
+# Icon + Windows executable metadata (product name, publisher, description,
+# version) for all three binaries, via go-winres: it compiles winres/*.json
+# plus assets/icon_*.png into a .syso file dropped in each package's own
+# directory, which `go build` links in automatically for a matching
+# GOOS/GOARCH - no extra build flags needed beyond its being present. The
+# .syso files are build output, not source (see .gitignore), so this step
+# always regenerates them and always cleans them up afterward, success or
+# failure (the EXIT trap below), rather than leaving stale ones checked
+# into a package directory.
+GOWINRES="$(go env GOPATH)/bin/go-winres"
+if [[ ! -x "$GOWINRES" ]]; then
+  echo "go-winres not found; installing..." >&2
+  GOOS= GOARCH= go install github.com/tc-hib/go-winres@latest
+fi
+cleanup_syso() { rm -f app/*.syso installer/*.syso bootstrap/*.syso; }
+trap cleanup_syso EXIT
+cleanup_syso # in case a previous run was interrupted before its own cleanup ran
+FILEVER="$VERSION.0"
+"$GOWINRES" make --in winres/app.json       --arch amd64 --out app/versioninfo       --product-version "$FILEVER" --file-version "$FILEVER"
+"$GOWINRES" make --in winres/installer.json --arch amd64 --out installer/versioninfo --product-version "$FILEVER" --file-version "$FILEVER"
+"$GOWINRES" make --in winres/bootstrap.json --arch amd64 --out bootstrap/versioninfo --product-version "$FILEVER" --file-version "$FILEVER"
+
 export GOOS=windows GOARCH=amd64 CGO_ENABLED=0
 mkdir -p dist
 

@@ -1,4 +1,5 @@
 dist/
 installer/payload.gz
+*.syso
 __pycache__/
 *.pyc
